@@ -1,4 +1,4 @@
-// Cloudflare module Worker. Bind a D1 database as DB and a secret as ADMIN_KEY.
+// Cloudflare module Worker. Bind DB to D1 and set ADMIN_SHA256 to the hex digest of a random access key.
 const origin='https://daidai2016.github.io';
 const hour=3600000;
 let until=0, paths=new Set();
@@ -18,8 +18,8 @@ const insert='INSERT INTO views(t,p,n) VALUES(?,?,1) ON CONFLICT(t,p) DO UPDATE 
 const report='SELECT t,p,n FROM views WHERE t>=? ORDER BY t DESC';
 const purge='DELETE FROM views WHERE t<?';
 async function equal(a,b){
-  const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
-  const x=await digest(a),y=await digest(b);
+  const x=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a)));
+  const y=Uint8Array.from(b.match(/../g),s=>parseInt(s,16));
   let diff=0;
   for(let i=0;i<x.length;i++)diff|=x[i]^y[i];
   return diff===0;
@@ -31,7 +31,7 @@ export default {
     const route=new URL(req.url).pathname;
     if(req.headers.get('Origin')!==origin)return result(403);
     if(req.method!=='POST'||!['/hit','/report'].includes(route))return result(404);
-    if(!env.DB||!env.ADMIN_KEY||env.ADMIN_KEY.length<16)return result(503);
+    if(!env.DB||!/^[0-9a-f]{64}$/.test(env.ADMIN_SHA256))return result(503);
     if(!req.body||!req.headers.get('Content-Type')?.startsWith('text/plain') || Number(req.headers.get('Content-Length'))>4096)return result(400);
     try{
       const reader=req.body.getReader(),decoder=new TextDecoder();
@@ -45,7 +45,7 @@ export default {
       }
       body+=decoder.decode();
       if(route==='/report'){
-        if(!(await equal(body,env.ADMIN_KEY)))return result(403);
+        if(!(await equal(body,env.ADMIN_SHA256)))return result(403);
       }else if(!await known(body))return result(400);
       const now=Math.floor(Date.now()/hour)*hour;
       const cutoff=Math.floor((now+8*hour)/(24*hour))*24*hour-8*hour-89*24*hour;

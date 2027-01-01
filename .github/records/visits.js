@@ -17,7 +17,7 @@
     try {return JSON.parse(get('history')||'[]').filter(r=>r && valid(r.p) && Number.isSafeInteger(r.t) && r.t>0 && r.t<9e12 && typeof r.name==='string').slice(0,2000)}
     catch {return []}
   };
-  const endpoint = '';
+  const endpoint = 'https://ai-html-metrics.huaping-woo.workers.dev';
   const allowed = () => get('skip')!=='yes' && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl;
   if(location.pathname==='/ai-html/records.html'){
     window.visitStore={get,put,read,valid,endpoint,allowed};

@@ -43,7 +43,7 @@ def publish(root, dest):
             continue
         # Instrument the deployment copy only. Preserve the original character encoding.
         data = output.read_bytes()
-        tag = b'<script defer src="/ai-html/visits.js"></script>'
+        tag = b'<script defer src="/ai-html/visits.js?v=2"></script>'
         try:
             pos = InsertPoint(data).position
         except (AssertionError, ValueError):

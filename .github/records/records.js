@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const {read,put,get,valid,endpoint,allowed}=window.visitStore;
 const hour=3600000,day=24*hour;
-let site=false, stats=null, page=0, rows=[], timer, generation=0;
+let site=false, stats=null, page=0, rows=[], timer, generation=0, sessionKey='', synced='';
 const when=t=>new Date(t+8*hour).toISOString().slice(0,16).replace('T',' ');
 const label=p=>p?decodeURIComponent(p.slice(6)):'网页集首页';
 const match=r=>[r.name,label(r.p)].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase());
@@ -24,8 +24,9 @@ function mode(isSite){
 function render(){
   const locked=site && !stats;
   $('notice').hidden=site || get('local')==='yes';
+  $('refresh').hidden=!site||!stats;
   $('locked').hidden=!locked;$('data').hidden=!!locked;$('exit').hidden=!site||!stats;
-  $('note').textContent=site?'按北京时间汇总 · 访问次数不等于独立人数':'北京时间 · 历史仅保存在当前浏览器';
+  $('note').textContent=site?'按北京时间汇总 · 访问次数不等于独立人数'+(stats?' · 更新于 '+synced:''):'北京时间 · 历史仅保存在当前浏览器';
   if(locked){
     $('auth').hidden=!endpoint;
     $('locktitle').textContent=endpoint?'管理员查看':'全站统计尚未接通';
@@ -115,17 +116,32 @@ $('auth').onsubmit=async e=>{
   if(!endpoint)return;
   const ticket=++generation;
   $('reason').textContent='正在读取统计…';
+  $('refresh').disabled=true;
   try{
-    const key=$('key').value;$('key').value='';
+    const key=($('key').value||sessionKey).trim();$('key').value='';
     const res=await fetch(endpoint+'/report',{method:'POST',body:key,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(18000)});
     if(!res.ok)throw Error(res.status===403?'口令不正确。':'统计服务暂不可用。');
     const data=await res.json();
     if(ticket!==generation)return;
     stats=data.filter(r=>valid(r.p)&&Number.isSafeInteger(r.n)&&r.n>0&&Number.isSafeInteger(r.t)&&r.t>0&&r.t<9e12);
+    sessionKey=key;synced=when(Date.now()).slice(11);
     render();
-  }catch(e){$('reason').textContent=e.message==='口令不正确。'?e.message:'无法获取统计，请检查网络或稍后重试。'}
+  }catch(e){
+    if(ticket!==generation)return;
+    $('reason').textContent=e.message==='口令不正确。'?e.message:'无法获取统计，请检查网络或稍后重试。';
+    if(stats)toast('刷新失败，当前显示上次结果');
+  }finally{if(ticket===generation)$('refresh').disabled=false}
 };
-$('exit').onclick=()=>{generation++;stats=null;rows=[];$('list').replaceChildren();mode(true)};
+$('refresh').onclick=e=>$('auth').onsubmit(e);
+function lock(){
+  generation++;stats=null;sessionKey='';synced='';rows=[];$('key').value='';
+  if(site){
+    $('list').replaceChildren();$('graph').replaceChildren();
+    for(const id of ['total','distinct','active','count'])$(id).textContent='';
+    mode(true);
+  }
+}
+$('exit').onclick=lock;
 $('save').onclick=()=>{
   const csvCell=v=>'"'+String(v).replace(/^[\s]*[=+@\-\t\r]/,m=>"'"+m).replaceAll('"','""')+'"';
   const table=[['北京时间',site?'网页':'标题','路径','浏览次数'],...rows.map(r=>[when(r.t),site?label(r.p):r.name,r.p||'index.html',r.n])];
@@ -135,6 +151,6 @@ $('save').onclick=()=>{
 };
 window.addEventListener('storage',()=>{if(!site)render()});
 window.addEventListener('pageshow',()=>{if(!site)render()});
-window.addEventListener('pagehide',()=>{generation++;stats=null;rows=[];$('key').value='';if(site)mode(true)});
+window.addEventListener('pagehide',lock);
 mode(location.hash==='#stats');
 if(location.hash==='#settings')$('set').click();

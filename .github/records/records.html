@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>浏览记录 · HTML 网页集</title>
-<script defer src="visits.js"></script>
-<script defer src="records.js"></script>
+<script defer src="visits.js?v=2"></script>
+<script defer src="records.js?v=2"></script>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{--g:#09654e;--ink:#142e29;--muted:#61766d;--line:#dce6df;--soft:#e4f3e9}
@@ -100,7 +100,7 @@ article .file{display:none}article .row{gap:4px}article small{font-size:12px}.de
 <div id="empty" hidden><svg><use href="#clock"/></svg><h2 id="none"></h2><p id="hint"></p><a class="act" href="./" id="browse">打开网页集 ↗</a></div>
 <div class="line" id="footer"><small id="count"></small><div class="row"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
 </div></div>
-<div class="line" id="info"><p id="note"></p><button hidden id="exit">退出统计</button></div>
+<div class="line" id="info"><p id="note"></p><div class="row"><button hidden id="refresh">刷新统计</button><button hidden id="exit">退出统计</button></div></div>
 </main>
 </div>
 <dialog id="options"><div class="line"><h2>记录设置</h2><button id="close" aria-label="关闭">✕</button></div>
