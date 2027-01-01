@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML 网页集 · Daidai2016</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e29;--green:#09654e;--line:#dce4dd}
+body{margin:0 auto;width:min(960px,90%);color:var(--ink);background:#fafbf7;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+header,section,li,li a,button,.brand,.upload,footer,label{display:flex;align-items:center}
+header,section,li,footer{justify-content:space-between;gap:12px}
+header{padding:28px 0 24px;font-size:14px}
+.brand{font-weight:650;gap:10px}.brand b{background:var(--ink);color:#fff;border-radius:9px;font:700 17px/36px monospace;text-align:center;width:36px}
+.upload{background:var(--green);color:white;font-weight:600;gap:8px;padding:10px 17px;border-radius:10px}
+.upload:hover{background:#084c3c;text-decoration:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:54px 6%;background:#e1eee4;border:1px solid #d1e3d7;border-radius:24px}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#9bbba9 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(90deg,transparent 40%,#0009);z-index:-2}
+.art{position:absolute;right:3%;top:3%;width:35%;height:94%;stroke:var(--ink);z-index:-1}
+small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:2px;color:var(--green)}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.035em;margin:8px 0;line-height:1.3}
+p{margin:12px 0 0;color:#3f6157}
+section{margin:34px 0 16px}h2{font-size:20px;margin:0}
+output{display:inline-block;vertical-align:middle;text-align:center;background:#e1eee4;color:var(--green);border-radius:20px;padding:1px 10px;font-size:14px}
+label,li,button{background:white;border:1px solid var(--line)}
+label{gap:8px;padding:9px 12px;color:#587369;border-radius:10px;width:min(48%,265px)}
+input{color:var(--ink);background:none;font:inherit;font-size:14px;border:0;outline:0;width:100%;min-width:0}
+label:focus-within,:focus-visible{outline:2px solid #278868;outline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+li{border-radius:14px;padding:18px 22px;margin-bottom:10px}
+li a{min-width:0;gap:14px;font-weight:600;overflow-wrap:anywhere}
+li a svg:first-child{width:44px;height:44px;padding:10px;background:#edf5ef;border-radius:11px;color:var(--green)}
+.arrow{color:#64847b;width:16px}
+button{gap:7px;color:var(--green);line-height:1.6;font-family:inherit;font-weight:600;font-size:14px;flex:none;padding:9px 14px;border-radius:9px;cursor:pointer}
+button:hover{background:#f0f7f2;border-color:#97bcae}
+footer{margin-top:36px;padding:20px 0;border-top:1px solid var(--line);color:#577068;font-size:14px}
+[hidden]{display:none}#empty{text-align:center;padding:35px 0}
+@media(max-width:650px){header{padding:18px 0}.hero{padding:32px 6%}.art{width:29%;right:1%;height:65%;top:7%}p{font-size:14px}.arrow{display:none}li{padding:14px 12px;gap:8px}li a{gap:8px;font-size:14px}li a svg:first-child{width:32px;height:32px;padding:6px}button{padding:9px;font-size:13px}button svg{display:none}section{margin-top:24px}h2{font-size:17px}.upload{padding:9px 12px}}
+@media(max-width:390px){.art{display:none}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+ <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H5v20h14V8zM13 2v6h6m-9 4-2 3 2 3m4-6 2 3-2 3"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5q0-2 2-2h9q2 0 2 2"/></symbol>
+</svg>
+<header>
+ <a class="brand" href="https://github.com/Daidai2016/ai-html"><b>&lt;/&gt;</b>Daidai2016</a>
+ <a class="upload" href="https://github.com/Daidai2016/ai-html/upload/main/pages" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>上传网页</a>
+</header>
+<main>
+ <div class="hero">
+  <small>AI / HTML</small>
+  <h1>HTML 网页集</h1>
+  <p>点击文件名打开网页，或复制链接分享。</p>
+  <svg class="art" aria-hidden="true" viewBox="0 0 310 225" stroke-width="3">
+   <ellipse fill="#bdd8c7" stroke="none" cx="159" cy="195" rx="110" ry="10"/>
+   <g transform="rotate(-6 155 110)">
+    <path fill="#228566" d="M52 181V60q0-11 12-11h56l17 19h103q12 0 12 12v101q0 12-12 12H64q-12 0-12-12Z"/>
+    <g transform="rotate(14 165 96)">
+     <rect fill="#fffdf4" x="99" y="25" width="132" height="137" rx="10"/>
+     <path d="M99 49h132M111 37h1m9 0h1m9 0h1"/>
+     <path stroke="#126e53" stroke-width="5" d="m148 70-14 12 14 12m34-24 14 12-14 12m-12-29-10 34"/>
+    </g>
+    <path fill="#ffcc63" d="M52 181 37 99q-2-11 10-11h65l16 21h124q12 0 9 12l-10 61q-2 11-13 11H65q-11 0-13-12Z"/>
+    <path d="M78 130h41m-39 11h26"/>
+   </g>
+   <path fill="#fffdf4" d="M267 39q2 16 16 18-15 3-16 18-3-15-17-18 15-2 17-18Z"/>
+   <path d="M48 35V17m-9 9h18M22 55h10m-5-5v10"/>
+  </svg>
+ </div>
+ <section><h2>全部网页 <output><!--count--></output></h2>
+  <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜索文件名" aria-label="搜索文件名"></label>
+ </section>
+ <ul><!--files--></ul>
+ <p id="empty" hidden></p>
+</main>
+<footer><span>公开网页 · 请勿上传隐私信息</span><a href="https://github.com/Daidai2016/ai-html#readme">使用说明 ↗</a></footer>
+<script>
+const input=document.querySelector('input'), rows=[...document.querySelectorAll('li')], empty=document.querySelector('#empty');
+function filter(){
+ const term=input.value.trim().toLowerCase();
+ let total=0;
+ for(const row of rows){
+  row.hidden=!row.querySelector('a').textContent.toLowerCase().includes(term);
+  if(!row.hidden) total++;
+ }
+ document.querySelector('output').value=total;
+ empty.hidden=total>0;
+ empty.textContent=rows.length?'没有匹配的网页，请换个关键词。':'还没有网页，上传后会显示在这里。';
+}
+input.addEventListener('input',filter);
+filter();
+for(const row of rows){
+ const button=row.querySelector('button'), status=button.querySelector('span');
+ status.setAttribute('aria-live','polite');
+ let timer;
+ button.onclick=async()=>{
+  const url=row.querySelector('a').href;
+  try{
+   await navigator.clipboard.writeText(url);
+   status.textContent='已复制';
+   clearTimeout(timer);
+   timer=setTimeout(()=>status.textContent='复制链接',1800);
+  }catch{window.prompt('请复制网页链接',url)}
+ };
+}
+</script>
+</html>

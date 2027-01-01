@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 HTML 文件到分享链接 · 使用指南</title>
+<style>
+*{box-sizing:border-box}
+body{width:min(700px,89%);margin:clamp(26px,6vw,70px) auto;background:#fafbf7;color:#142e29;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+a{color:#09654e;text-underline-offset:4px;font-weight:600}
+nav{display:flex;justify-content:space-between;font-size:14px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{margin:44px 0 8px;font-size:clamp(26px,5vw,40px);line-height:1.35}
+p{margin:0;color:#415e54}ol{padding:0;list-style:none;counter-reset:step;margin:32px 0}
+li{position:relative;counter-increment:step;border-top:1px solid #cedbd1;padding:22px 0 22px 54px}
+li:before{content:counter(step);position:absolute;left:0;top:21px;background:#e1eee4;color:#09654e;font:bold 16px/36px monospace;width:36px;border-radius:50%;text-align:center}
+h2{margin:0 0 6px;font-size:19px}code{overflow-wrap:anywhere;font-size:15px}
+aside{background:#fff2ce;border-radius:14px;padding:18px 22px;font-size:15px}
+</style>
+<nav><a href="../">← 返回网页集</a><a href="https://github.com/Daidai2016/ai-html/upload/main/pages">上传网页 ↗</a></nav>
+<main>
+<h1>从 HTML 文件到分享链接</h1>
+<p>这是一个已经发布的示例。你可以复制浏览器地址栏中的网址，发给别人试试。</p>
+<ol>
+<li><h2>准备网页</h2><p>单个文件可以命名为 <code>report.html</code>。如果还用到图片、样式或脚本，把它们与网页放进同一项目文件夹，保留原有相对路径。</p></li>
+<li><h2>上传并提交</h2><p>用有写入权限的 GitHub 账号打开<a href="https://github.com/Daidai2016/ai-html/upload/main/pages">上传页面</a>，拖入文件或文件夹，点击 <strong>Commit changes</strong> 提交到 <code>main</code>。在<a href="https://github.com/Daidai2016/ai-html/actions/workflows/pages.yml">发布记录</a>中查看进度。</p></li>
+<li><h2>复制网页链接</h2><p>发布成功后，回到<a href="../">网页集</a>刷新，找到文件并点击「复制链接」。以后用相同文件名覆盖原路径，之前分享的链接就能打开更新后的内容。</p></li>
+</ol>
+<aside><strong>上传前请检查内容。</strong> 网页、源文件和提交历史都公开可见。请勿上传含密钥、个人信息或未公开业务数据的文件。</aside>
+</main>
+</html>
