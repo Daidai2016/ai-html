@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML 网页集 · Daidai2016</title>
+<script defer src="./visits.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142e29;--green:#09654e;--line:#dce4dd}
@@ -46,7 +47,10 @@ footer{margin-top:36px;padding:20px 0;border-top:1px solid var(--line);color:#57
 </svg>
 <header>
  <a class="brand" href="https://github.com/Daidai2016/ai-html"><b>&lt;/&gt;</b>Daidai2016</a>
+ <nav style="display:flex;align-items:center;gap:clamp(10px,3vw,26px)">
+ <a href="./records.html" style="font-weight:600;color:var(--green)">浏览记录</a>
  <a class="upload" href="https://github.com/Daidai2016/ai-html/upload/main/pages" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>上传网页</a>
+ </nav>
 </header>
 <main>
  <div class="hero">
@@ -75,7 +79,7 @@ footer{margin-top:36px;padding:20px 0;border-top:1px solid var(--line);color:#57
  <ul><!--files--></ul>
  <p id="empty" hidden></p>
 </main>
-<footer><span>公开网页 · 请勿上传隐私信息</span><a href="https://github.com/Daidai2016/ai-html#readme">使用说明 ↗</a></footer>
+<footer><span>请勿上传隐私信息 · <a href="./records.html#settings">浏览记录设置</a></span><a href="https://github.com/Daidai2016/ai-html#readme">使用说明 ↗</a></footer>
 <script>
 const input=document.querySelector('input'), rows=[...document.querySelectorAll('li')], empty=document.querySelector('#empty');
 function filter(){
